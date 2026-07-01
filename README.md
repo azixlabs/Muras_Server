@@ -37,19 +37,19 @@ API: `http://localhost:8080`
 []()
 ## API
 
-| Метод | Путь | Описание |
-|-------|------|----------|
-| POST | `/api/auth/login` | Вход (текст `Login success`) |
-| GET | `/api/auth/me` | Сессия (`Not logged in` или имя) |
-| POST | `/api/auth/logout` | Выход |
-| GET | `/api/user/profile` | Профиль |
-| GET | `/api/stats` | Статистика дашборда |
-| GET | `/api/analytics` | Аналитика + данные графиков |
-| GET | `/api/schedule?date=YYYY-MM-DD` | Расписание |
-| GET | `/api/study-plan` | План обучения |
-| GET | `/api/tests` | Список тестов |
-| POST | `/api/tests/generate` | Создать тест |
-| GET | `/api/web-tests` | Веб-тесты |
-| POST | `/api/chat` | AI-чат |
-
-Все эндпоинты кроме `/api/auth/login` и `/api/auth/me` требуют cookie-сессию (`credentials: include`).
+    | Метод | Путь | Описание |
+    |-------|------|----------|
+    | POST | `/api/auth/login` | Вход (текст `Login success`) |
+    | GET | `/api/auth/me` | Сессия (`Not logged in` или имя) |
+    | POST | `/api/auth/logout` | Выход |
+    | GET | `/api/user/profile` | Профиль |
+    | GET | `/api/stats` | Статистика дашборда |
+    | GET | `/api/analytics` | Аналитика + данные графиков |
+    | GET | `/api/schedule?date=YYYY-MM-DD` | Расписание |
+    | GET | `/api/study-plan` | План обучения |
+    | GET | `/api/tests` | Список тестов |
+    | POST | `/api/tests/generate` | Создать тест |
+    | GET | `/api/web-tests` | Веб-тесты |
+    | POST | `/api/chat` | AI-чат |
+    
+    Все эндпоинты кроме `/api/auth/login` и `/api/auth/me` требуют cookie-сессию (`credentials: include`).

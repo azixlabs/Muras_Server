@@ -61,20 +61,39 @@ public class SecurityConfig {
         return http.build();
     }
 
+    //    @Bean
+//    CorsConfigurationSource corsConfigurationSource() {
+//        CorsConfiguration config = new CorsConfiguration();
+//
+//        config.setAllowedOrigins(Arrays.asList(allowedOrigins.split(",")));
+//        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+//        config.setAllowedHeaders(List.of("*"));
+//        config.setAllowCredentials(true);
+//        config.setMaxAge(3600L);
+//
+//        // ВАЖНО: Добавляем поддержку Private Network Access
+//        // Этот заголовок заставит Chrome доверять локальным запросам
+//        config.addAllowedHeader("Access-Control-Request-Private-Network");
+//        config.setExposedHeaders(List.of("Access-Control-Allow-Private-Network"));
+//
+//        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+//        source.registerCorsConfiguration("/**", config);
+//        return source;
+//    }
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
-        config.setAllowedOrigins(Arrays.asList(allowedOrigins.split(",")));
+        // Разбираем строку из настроек в список
+        List<String> origins = Arrays.asList(allowedOrigins.split(","));
+
+        // ИСПОЛЬЗУЕМ allowedOriginPatterns вместо setAllowedOrigins!
+        config.setAllowedOriginPatterns(origins);
+
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
         config.setMaxAge(3600L);
-
-        // ВАЖНО: Добавляем поддержку Private Network Access
-        // Этот заголовок заставит Chrome доверять локальным запросам
-        config.addAllowedHeader("Access-Control-Request-Private-Network");
-        config.setExposedHeaders(List.of("Access-Control-Allow-Private-Network"));
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
